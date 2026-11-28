@@ -580,6 +580,8 @@ static void __attribute__ ((section(".system_ram"), no_stack_protector))
 	uint32_t reg = mmio_read_32(RCAR_PRR);
 	uint32_t cut, product;
 
+	dsbsy();
+
 	product = reg & PRR_PRODUCT_MASK;
 	cut = reg & PRR_CUT_MASK;
 
@@ -671,6 +673,8 @@ rcar_pwrc_set_self_refresh_e3(void)
 {
 	uint32_t ddr_md;
 	uint32_t reg;
+
+	dsbsy();
 
 	ddr_md = (mmio_read_32(RST_MODEMR) >> 19) & RST_MODEMR_BIT0;
 
