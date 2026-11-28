@@ -318,6 +318,8 @@ static void __attribute__ ((section(".system_ram"), no_stack_protector))
 	uint64_t base_count, freq, get_count, wait_time;
 	uint32_t reg;
 
+	dsbsy();
+
 	/* Enable DBSC4 register access */
 	mmio_write_32(DBSC4_REG_DBSYSCNT0, DBSC4_SET_DBSYSCNT0_WRITE_ENABLE);
 
