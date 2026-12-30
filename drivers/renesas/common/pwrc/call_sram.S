@@ -28,9 +28,6 @@ func rcar_pwrc_switch_stack
 	sub	sp, sp, #16
 	stp	x0, x3, [sp]
 
-	/* data synchronization barrier */
-	dsb	sy
-
 	/* jump to code */
 	mov	x1, x0
 	mov	x0, x2
